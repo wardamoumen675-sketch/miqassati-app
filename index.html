@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقاساتي | Miqassati</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f5f4f0;color:#26352e}
+header{background:#176b48;color:white;padding:25px 15px;text-align:center}
+header h1{margin:5px;font-size:30px}
+main{max-width:600px;margin:auto;padding:18px}
+.card{background:white;padding:18px;margin:14px 0;border-radius:15px;box-shadow:0 2px 8px #ddd}
+h2{color:#176b48}
+select,input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;background:white}
+button{background:#176b48;color:white;border:0;border-radius:9px;padding:13px;margin:5px;font-size:16px;cursor:pointer}
+.result{background:#e7f3eb;padding:15px;border-radius:10px;margin-top:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>مقاساتي</h1>
+<p>قياساتك الصحيحة تبدأ من هنا</p>
+<select id="language" onchange="changeLanguage()">
+<option value="ar">العربية</option>
+<option value="fr">Français</option>
+<option value="en">English</option>
+</select>
+</header>
+
+<main>
+<div class="card">
+<h2 id="welcome">مرحباً بك في مقاساتي</h2>
+<p id="intro">تطبيق يساعدك على حساب القياسات وتنظيم مشاريع الخياطة والديكور.</p>
+</div>
+
+<div class="card">
+<h2 id="category">اختاري نوع المشروع</h2>
+<select id="project">
+<option value="fabric">الأقمشة والخياطة</option>
+<option value="curtain">الستائر</option>
+<option value="bed">أغطية الأسرة</option>
+<option value="sofa">أغطية الصالونات</option>
+<option value="kitchen">مفروشات المطبخ</option>
+</select>
+<h2 id="measure">إدخال القياسات</h2>
+<label id="lengthLabel">الطول (سم)</label>
+<input type="number" id="length" placeholder="أدخلي الطول">
+<label id="widthLabel">العرض (سم)</label>
+<input type="number" id="width" placeholder="أدخلي العرض">
+<label id="extraLabel">الكمية المطلوبة</label>
+<input type="number" id="quantity" value="1" min="1">
+<button onclick="calculate()" id="calculateButton">احسبي القياسات</button>
+<div id="result" class="result" hidden></div>
+</div>
+
+<div class="card">
+<h2 id="saveTitle">ملاحظاتي</h2>
+<p id="saveText">احتفظي بنتائج القياسات المهمة لديك.</p>
+</div>
+</main>
+
+<script>
+const translations={
+ar:{
+welcome:"مرحباً بك في مقاساتي",
+intro:"تطبيق يساعدك على حساب القياسات وتنظيم مشاريع الخياطة والديكور.",
+category:"اختاري نوع المشروع",
+measure:"إدخال القياسات",
+length:"الطول (سم)",width:"العرض (سم)",
+extra:"الكمية المطلوبة",calculate:"احسبي القياسات",
+save:"ملاحظاتي",saveText:"احتفظي بنتائج القياسات المهمة لديك.",
+error:"يرجى إدخال قياسات صحيحة.",
+result:"المساحة الإجمالية: ",
+unit:"سم²"
+},
+fr:{
+welcome:"Bienvenue sur Miqassati",
+intro:"Une application pour calculer et organiser vos projets de couture et décoration.",
+category:"Choisissez votre projet",
+measure:"Saisie des mesures",
+length:"Longueur (cm)",width:"Largeur (cm)",
+extra:"Quantité",calculate:"Calculer les mesures",
+save:"Mes notes",saveText:"Conservez vos mesures importantes.",
+error:"Veuillez saisir des mesures valides.",
+result:"Surface totale : ",unit:"cm²"
+},
+en:{
+welcome:"Welcome to Miqassati",
+intro:"An app to calculate and organize sewing and decoration projects.",
+category:"Choose your project",
+measure:"Enter measurements",
+length:"Length (cm)",width:"Width (cm)",
+extra:"Quantity",calculate:"Calculate measurements",
+save:"My notes",saveText:"Keep your important measurements.",
+error:"Please enter valid measurements.",
+result:"Total area: ",unit:"cm²"
+}
+};
+
+function changeLanguage(){
+const lang=document.getElementById("language").value;
+const t=translations[lang];
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.getElementById("welcome").textContent=t.welcome;
+document.getElementById("intro").textContent=t.intro;
+document.getElementById("category").textContent=t.category;
+document.getElementById("measure").textContent=t.measure;
+document.getElementById("lengthLabel").textContent=t.length;
+document.getElementById("widthLabel").textContent=t.width;
+document.getElementById("extraLabel").textContent=t.extra;
+document.getElementById("calculateButton").textContent=t.calculate;
+document.getElementById("saveTitle").textContent=t.save;
+document.getElementById("saveText").textContent=t.saveText;
+}
+
+function calculate(){
+const l=Number(document.getElementById("length").value);
+const w=Number(document.getElementById("width").value);
+const q=Number(document.getElementById("quantity").value);
+const lang=document.getElementById("language").value;
+const t=translations[lang];
+const result=document.getElementById("result");
+if(l<=0||w<=0||q<=0){
+result.hidden=false;
+result.textContent=t.error;
+return;
+}
+result.hidden=false;
+result.textContent=t.result+(l*w*q).toLocaleString()+" "+t.unit;
+}
+</script>
+</body>
+</html>
