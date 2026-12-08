@@ -8,130 +8,246 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:#f5f4f0;color:#26352e}
-header{background:#176b48;color:white;padding:25px 15px;text-align:center}
-header h1{margin:5px;font-size:30px}
-main{max-width:600px;margin:auto;padding:18px}
-.card{background:white;padding:18px;margin:14px 0;border-radius:15px;box-shadow:0 2px 8px #ddd}
+header{background:#176b48;color:white;padding:22px 15px;text-align:center}
+header h1{font-size:30px;margin:5px}
+main{max-width:650px;margin:auto;padding:15px}
+.card{background:white;padding:20px;margin:14px 0;border-radius:16px;box-shadow:0 2px 8px #ddd}
 h2{color:#176b48}
-select,input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:9px;font-size:16px;background:white}
-button{background:#176b48;color:white;border:0;border-radius:9px;padding:13px;margin:5px;font-size:16px;cursor:pointer}
-.result{background:#e7f3eb;padding:15px;border-radius:10px;margin-top:12px}
+label{display:block;margin:16px 0 7px}
+input,select{width:100%;padding:14px;border:1px solid #ccc;border-radius:10px;font-size:17px;background:white}
+button{background:#176b48;color:white;border:0;padding:15px 20px;border-radius:10px;font-size:17px;cursor:pointer;margin-top:15px}
+.result{background:#e7f3eb;padding:17px;border-radius:12px;margin-top:15px;line-height:2}
+.note{font-size:14px;color:#666;line-height:1.8}
+.hidden{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header>
-<h1>مقاساتي</h1>
-<p>قياساتك الصحيحة تبدأ من هنا</p>
-<select id="language" onchange="changeLanguage()">
-<option value="ar">العربية</option>
-<option value="fr">Français</option>
-<option value="en">English</option>
-</select>
+<h1>مقاساتي MIQASSATI</h1>
+<p>حساب القياسات والقص والخياطة والديكور</p>
 </header>
 
 <main>
-<div class="card">
-<h2 id="welcome">مرحباً بك في مقاساتي</h2>
-<p id="intro">تطبيق يساعدك على حساب القياسات وتنظيم مشاريع الخياطة والديكور.</p>
-</div>
 
 <div class="card">
-<h2 id="category">اختاري نوع المشروع</h2>
-<select id="project">
+<h2>اختاري نوع المشروع</h2>
+<select id="project" onchange="changeProject()">
 <option value="fabric">الأقمشة والخياطة</option>
 <option value="curtain">الستائر</option>
 <option value="bed">أغطية الأسرة</option>
 <option value="sofa">أغطية الصالونات</option>
 <option value="kitchen">مفروشات المطبخ</option>
 </select>
-<h2 id="measure">إدخال القياسات</h2>
-<label id="lengthLabel">الطول (سم)</label>
-<input type="number" id="length" placeholder="أدخلي الطول">
-<label id="widthLabel">العرض (سم)</label>
-<input type="number" id="width" placeholder="أدخلي العرض">
-<label id="extraLabel">الكمية المطلوبة</label>
-<input type="number" id="quantity" value="1" min="1">
-<button onclick="calculate()" id="calculateButton">احسبي القياسات</button>
-<div id="result" class="result" hidden></div>
 </div>
 
 <div class="card">
-<h2 id="saveTitle">ملاحظاتي</h2>
-<p id="saveText">احتفظي بنتائج القياسات المهمة لديك.</p>
+<h2>إدخال القياسات</h2>
+
+<div id="bedFields" class="hidden">
+
+<label>نوع غطاء السرير</label>
+<select id="bedType">
+<option value="flat">ملاءة عادية</option>
+<option value="fitted">ملاءة بمطاط (مطاطية)</option>
+<option value="duvet">غطاء لحاف (قطعتان)</option>
+</select>
+
+<label>طول المرتبة (سم)</label>
+<input type="number" id="bedLength" value="200" min="1">
+
+<label>عرض المرتبة (سم)</label>
+<input type="number" id="bedWidth" value="150" min="1">
+
+<label>ارتفاع المرتبة (سم)</label>
+<input type="number" id="bedHeight" value="25" min="0">
+
+<label>الزيادة الجانبية (سم)</label>
+<input type="number" id="drop" value="30" min="0">
+
+<label>ثنية الخياطة لكل طرف (سم)</label>
+<input type="number" id="hem" value="3" min="0">
+
+<label>عرض لفة القماش (سم)</label>
+<input type="number" id="roll" value="240" min="1">
+
 </div>
+
+<div id="generalFields">
+
+<label>الطول (سم)</label>
+<input type="number" id="length" value="200" min="1">
+
+<label>العرض (سم)</label>
+<input type="number" id="width" value="150" min="1">
+
+<label>عرض لفة القماش (سم)</label>
+<input type="number" id="generalRoll" value="150" min="1">
+
+</div>
+
+<label>الكمية المطلوبة (عدد القطع)</label>
+<input type="number" id="quantity" value="2" min="1">
+
+<button onclick="calculate()">احسبي القياسات</button>
+
+<div id="result" class="result hidden"></div>
+</div>
+
+<div class="card">
+<h2>ملاحظاتي</h2>
+<textarea id="notes" rows="4" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px" placeholder="اكتبي ملاحظاتك هنا..."></textarea>
+<button onclick="saveNotes()">حفظ الملاحظات</button>
+<p id="saved"></p>
+</div>
+
 </main>
 
 <script>
-const translations={
-ar:{
-welcome:"مرحباً بك في مقاساتي",
-intro:"تطبيق يساعدك على حساب القياسات وتنظيم مشاريع الخياطة والديكور.",
-category:"اختاري نوع المشروع",
-measure:"إدخال القياسات",
-length:"الطول (سم)",width:"العرض (سم)",
-extra:"الكمية المطلوبة",calculate:"احسبي القياسات",
-save:"ملاحظاتي",saveText:"احتفظي بنتائج القياسات المهمة لديك.",
-error:"يرجى إدخال قياسات صحيحة.",
-result:"المساحة الإجمالية: ",
-unit:"سم²"
-},
-fr:{
-welcome:"Bienvenue sur Miqassati",
-intro:"Une application pour calculer et organiser vos projets de couture et décoration.",
-category:"Choisissez votre projet",
-measure:"Saisie des mesures",
-length:"Longueur (cm)",width:"Largeur (cm)",
-extra:"Quantité",calculate:"Calculer les mesures",
-save:"Mes notes",saveText:"Conservez vos mesures importantes.",
-error:"Veuillez saisir des mesures valides.",
-result:"Surface totale : ",unit:"cm²"
-},
-en:{
-welcome:"Welcome to Miqassati",
-intro:"An app to calculate and organize sewing and decoration projects.",
-category:"Choose your project",
-measure:"Enter measurements",
-length:"Length (cm)",width:"Width (cm)",
-extra:"Quantity",calculate:"Calculate measurements",
-save:"My notes",saveText:"Keep your important measurements.",
-error:"Please enter valid measurements.",
-result:"Total area: ",unit:"cm²"
+function changeProject(){
+ const project=document.getElementById("project").value;
+ document.getElementById("bedFields").classList.toggle("hidden",project!=="bed");
+ document.getElementById("generalFields").classList.toggle("hidden",project==="bed");
+ document.getElementById("result").classList.add("hidden");
 }
-};
 
-function changeLanguage(){
-const lang=document.getElementById("language").value;
-const t=translations[lang];
-document.documentElement.lang=lang;
-document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-document.getElementById("welcome").textContent=t.welcome;
-document.getElementById("intro").textContent=t.intro;
-document.getElementById("category").textContent=t.category;
-document.getElementById("measure").textContent=t.measure;
-document.getElementById("lengthLabel").textContent=t.length;
-document.getElementById("widthLabel").textContent=t.width;
-document.getElementById("extraLabel").textContent=t.extra;
-document.getElementById("calculateButton").textContent=t.calculate;
-document.getElementById("saveTitle").textContent=t.save;
-document.getElementById("saveText").textContent=t.saveText;
+function number(id){
+ return Number(document.getElementById(id).value);
 }
 
 function calculate(){
-const l=Number(document.getElementById("length").value);
-const w=Number(document.getElementById("width").value);
-const q=Number(document.getElementById("quantity").value);
-const lang=document.getElementById("language").value;
-const t=translations[lang];
-const result=document.getElementById("result");
-if(l<=0||w<=0||q<=0){
-result.hidden=false;
-result.textContent=t.error;
-return;
+ const project=document.getElementById("project").value;
+ const quantity=number("quantity");
+
+ if(quantity<=0 || !Number.isInteger(quantity)){
+  alert("أدخلي كمية صحيحة");
+  return;
+ }
+
+ let html="";
+
+ if(project==="bed"){
+  const L=number("bedLength");
+  const W=number("bedWidth");
+  const H=number("bedHeight");
+  const D=number("drop");
+  const S=number("hem");
+  const R=number("roll");
+  const type=document.getElementById("bedType").value;
+
+  if(L<=0||W<=0||R<=0||H<0||D<0||S<0){
+   alert("راجعي القياسات المدخلة");
+   return;
+  }
+
+  let cutL,cutW,panels=1,name;
+
+  if(type==="fitted"){
+   name="ملاءة مطاطية";
+   cutL=L+2*(H+S);
+   cutW=W+2*(H+S);
+  }else if(type==="duvet"){
+   name="غطاء لحاف";
+   cutL=L+2*S;
+   cutW=W+2*S;
+   panels=2;
+  }else{
+   name="ملاءة عادية";
+   cutL=L+2*(D+S);
+   cutW=W+2*(D+S);
+  }
+
+  const layout1={
+   across:Math.floor(R/cutW),
+   length:cutL
+  };
+  const layout2={
+   across:Math.floor(R/cutL),
+   length:cutW
+  };
+
+  let layout;
+  if(layout1.across>0 && layout2.across>0){
+   layout=(Math.ceil(quantity*panels/layout1.across)*layout1.length <=
+   Math.ceil(quantity*panels/layout2.across)*layout2.length)?layout1:layout2;
+  }else if(layout1.across>0){
+   layout=layout1;
+  }else if(layout2.across>0){
+   layout=layout2;
+  }else{
+   html="<b>عرض القماش لا يكفي لقص هذه القطعة في اتجاه واحد.</b><br>يجب دراسة تقسيم القطعة إلى أجزاء ووصلها بالخياطة.";
+   show(html);
+   return;
+  }
+
+  const totalCm=Math.ceil(quantity*panels/layout.across)*layout.length;
+  const meters=totalCm/100;
+
+  html="<h3>نتيجة حساب غطاء السرير</h3>"+
+  "<b>نوع المنتج:</b> "+name+"<br>"+
+  "<b>مقاس المرتبة:</b> "+L+" × "+W+" سم<br>"+
+  "<b>مقاس القص للقطعة الواحدة:</b> "+cutL+" × "+cutW+" سم<br>"+
+  "<b>عدد ألواح القماش:</b> "+(quantity*panels)+"<br>"+
+  "<b>عدد القطع المتجاورة في عرض اللفة:</b> "+layout.across+"<br>"+
+  "<b>طول القماش المحسوب:</b> "+totalCm+" سم<br>"+
+  "<h2>الكمية التقديرية: "+meters.toFixed(2)+" متر</h2>"+
+  "<p class='note'>الحساب تقديري وفق ترتيب القطع المستطيلة على عرض اللفة. لا يشمل مطابقة النقوش أو انكماش القماش أو أي زيادات إضافية غير المدخلة.</p>";
+
+ }else{
+  const L=number("length");
+  const W=number("width");
+  const R=number("generalRoll");
+
+  if(L<=0||W<=0||R<=0){
+   alert("أدخلي قياسات صحيحة");
+   return;
+  }
+
+  const across=Math.floor(R/W);
+  const rotated=Math.floor(R/L);
+  let meters;
+
+  if(across>0 && (rotated===0 || Math.ceil(quantity/across)*L <= Math.ceil(quantity/rotated)*W)){
+   meters=Math.ceil(quantity/across)*L/100;
+  }else if(rotated>0){
+   meters=Math.ceil(quantity/rotated)*W/100;
+  }else{
+   meters=quantity*L*W/(R*100);
+   html="<b>تقدير مساحة القماش فقط:</b><br>";
+  }
+
+  html+="<h3>نتيجة الحساب</h3>"+
+  "<b>الطول:</b> "+L+" سم<br>"+
+  "<b>العرض:</b> "+W+" سم<br>"+
+  "<b>الكمية:</b> "+quantity+"<br>"+
+  "<b>المساحة الإجمالية:</b> "+(L*W*quantity).toLocaleString()+" سم²<br>"+
+  "<h2>طول القماش التقديري: "+meters.toFixed(2)+" متر</h2>"+
+  "<p class='note'>هذا تقدير أولي، ويحتاج إلى تحديد تفاصيل القص الخاصة بكل منتج.</p>";
+ }
+
+ show(html);
 }
-result.hidden=false;
-result.textContent=t.result+(l*w*q).toLocaleString()+" "+t.unit;
+
+function show(html){
+ const box=document.getElementById("result");
+ box.innerHTML=html;
+ box.classList.remove("hidden");
 }
+
+function saveNotes(){
+ const value=document.getElementById("notes").value;
+ try{
+  localStorage.setItem("miqassatiNotes",value);
+  document.getElementById("saved").textContent="تم حفظ الملاحظات على هذا الجهاز.";
+ }catch(e){
+  document.getElementById("saved").textContent="تعذر حفظ الملاحظات.";
+ }
+}
+
+changeProject();
 </script>
+
 </body>
 </html>
