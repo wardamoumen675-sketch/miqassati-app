@@ -194,6 +194,41 @@ function calculate(){
   "<b>طول القماش المحسوب:</b> "+totalCm+" سم<br>"+
   "<h2>الكمية التقديرية: "+meters.toFixed(2)+" متر</h2>"+
   "<p class='note'>الحساب تقديري وفق ترتيب القطع المستطيلة على عرض اللفة. لا يشمل مطابقة النقوش أو انكماش القماش أو أي زيادات إضافية غير المدخلة.</p>";
+const totalPieces = quantity * panels;
+const drawCols = Math.max(1, Math.min(layout.across, totalPieces, 8));
+const drawRows = Math.min(4, Math.ceil(totalPieces / drawCols));
+const cellW = 520 / drawCols;
+const cellH = 140 / drawRows;
+
+let drawing = "";
+
+for (let i = 0; i < Math.min(totalPieces, drawCols * drawRows); i++) {
+  const col = i % drawCols;
+  const row = Math.floor(i / drawCols);
+  const x = 30 + col * cellW;
+  const y = 30 + row * cellH;
+
+  drawing +=
+    '<rect x="' + x + '" y="' + y +
+    '" width="' + (cellW - 4) +
+    '" height="' + (cellH - 4) +
+    '" fill="#e7f3eb" stroke="#176b48" stroke-width="2" rx="3"/>' +
+    '<text x="' + (x + cellW / 2 - 2) +
+    '" y="' + (y + cellH / 2) +
+    '" text-anchor="middle" font-size="13" fill="#176b48">قطعة</text>';
+}
+
+html +=
+  "<h3>مخطط ترتيب القص</h3>" +
+  "<p>عرض لفة القماش: " + R + " سم</p>" +
+  '<svg viewBox="0 0 600 210" width="100%" style="max-width:600px">' +
+  '<rect x="25" y="25" width="550" height="150" fill="white" stroke="#333" stroke-width="2"/>' +
+  drawing +
+  "</svg>" +
+  "<p>عدد القطع: " + totalPieces + "</p>" +
+  "<p>القطع في الصف الواحد: " + layout.across + "</p>" +
+  "<p class='note'>رسم تخطيطي لترتيب القطع، وليس بمقياس رسم حقيقي.</p>";
+
 
  }else{
   const L=number("length");
